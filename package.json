@@ -1,0 +1,20 @@
+{
+  "name": "codexpress-nivelintegraciones",
+  "version": "1.0.0",
+  "description": "CodExpress — Nivel Sistemas e Integraciones",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JDCodeWork/CodExpress-NivelIntegraciones.git"
+  },
+  "keywords": [],
+  "author": "Juan Orozco",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JDCodeWork/CodExpress-NivelIntegraciones/issues"
+  },
+  "homepage": "https://github.com/JDCodeWork/CodExpress-NivelIntegraciones#readme"
+}
