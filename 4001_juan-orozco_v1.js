@@ -37,18 +37,12 @@ function addUser() {
   }
 
   if (db.data.find(user => user.id === id)) {
-    console.error('El identificador ya existe. Intente con otro.')
-    return
-  }
-
-  // Se pone esta restricción para evitar nombres muy largos en la tabla
-  if (name.length >= 15) {
-    console.error('El nombre no debe exceder los 15 caracteres.')
+    console.error('ERROR:DUP_ID')
     return
   }
 
   if (db.data.find(user => user.email === email)) {
-    console.error('El email ya existe. Intente con otro.')
+    console.error('ERROR:DUP_EMAIL')
     return
   }
 
@@ -69,7 +63,7 @@ function getUser() {
   const user = db.data.find(user => user.id === id)
 
   if (!user) {
-    console.error('Usuario no encontrado.')
+    console.error('ERROR:USUARIO_NO_ENCONTRADO')
     return
   }
 
@@ -92,7 +86,7 @@ function deleteUser() {
   const userIndex = db.data.findIndex(user => user.id === id)
 
   if (userIndex === -1) {
-    console.error('Usuario no encontrado.')
+    console.error('ERROR:USUARIO_NO_ENCONTRADO')
     return
   }
 
@@ -103,15 +97,13 @@ function deleteUser() {
 function listUsers() {
   const db = new LocalDB()
 
-  if (db.data.length === 0) {
-    console.log('No hay usuarios registrados.')
-    return
-  }
-
   console.log(`\nID\t\tNombre\t\tEmail\t\t\tRol`)
-  db.data.forEach(({ id, name, email, role }) => {
-    console.log(`${id}\t${name}\t${email}\t${role}`)
-  })
+
+  db.data
+    .sort((a, b) => a.id - b.id)
+    .forEach(({ id, name, email, role }) => {
+      console.log(`${id}\t${name}\t${email}\t${role}`)
+    })
 }
 
 const commands = {

@@ -51,8 +51,6 @@ function generateSeed() {
   const dirName = path.dirname(new URL(import.meta.url).pathname)
   const filePath = path.join(dirName, 'rates.json')
   fs.writeFileSync(filePath, JSON.stringify(rates))
-
-  console.log('\nArchivo rates.json generado con éxito.')
 }
 
 async function fetchWithBackoffJitter(url, retries = 5, delay = 500) {
@@ -70,7 +68,6 @@ async function fetchWithBackoffJitter(url, retries = 5, delay = 500) {
         throw error
       }
 
-      console.log(`\nError al obtener datos: ${error.message}`)
       console.log(`Reintento ${i + 1} en ${delay}ms...`)
 
       const jitter = Math.random() * 100
@@ -107,7 +104,7 @@ async function main() {
 
     console.log(`\n${amount} ${fromCurrency} → ${toCurrency} = ${convertedAmount}`)
   } catch (error) {
-    console.error(`Error al procesar la conversión: ${error.message}`)
+    console.error(`Error ${error.message}`)
   }
 }
 
