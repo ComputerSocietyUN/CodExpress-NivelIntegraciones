@@ -69,8 +69,8 @@ function getUser() {
 
   const { id: uid, name, email, role } = user
 
-  console.log(`\nID\t\tNombre\t\tEmail\t\t\tRol`)
-  console.log(`${uid}\t${name}\t${email}\t${role}`)
+  console.log(`\nID\t| Nombre\t| Email\t\t| Rol`)
+  console.log(`${uid}\t| ${name}\t| ${email}\t| ${role}`)
 }
 
 function deleteUser() {
@@ -115,9 +115,9 @@ const commands = {
 
 function main() {
   const args = process.argv.slice(2);
-  const command = args[0];
+  const command = args[0].toLocaleLowerCase();
 
-  if (commands[command.toLowerCase()]) {
+  if (commands[command]) {
     commands[command]()
   } else {
     console.error('Comando no reconocido. Use ADD, GET, DEL o LIST.')
@@ -125,3 +125,23 @@ function main() {
 }
 
 main()
+
+
+/* 
+
+# Pruebas
+  1) Agregar usuario:
+     terminal: node 4001_juan-orozco_v1.js ADD 1,Juan,juan@example.com,admin
+     salida: 
+        - Ninguna salida en terminal
+        - users.json se actualiza con el nuevo usuario
+  
+  2) Obtener usuario existente:
+      terminal: node 4001_juan-orozco_v1.js GET 1
+      salida:
+          ID      | Nombre        | Email         | Rol
+          1       | Juan  | juan@example.com      | admin
+  3) Obtener usuario no existente:
+      terminal: node 4001_juan-orozco_v1.js GET 99
+      salida: ERROR:USUARIO_NO_ENCONTRADO
+*/

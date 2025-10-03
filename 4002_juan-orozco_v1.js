@@ -104,8 +104,33 @@ async function main() {
 
     console.log(`\n${amount} ${fromCurrency} → ${toCurrency} = ${convertedAmount}`)
   } catch (error) {
-    console.error(`Error ${error.message}`)
+    if (error.status === 404) {
+      console.error(`ERROR:NO_SE_ENCONTRO_EL_ARCHIVO`)
+    } else {
+      console.error(`ERROR: ${error.message}`)
+    }
   }
 }
 
 main()
+
+
+/* 
+# Pruebas
+
+  1) Generar archivo de tasas:
+     terminal: node 4002_juan-orozco_v1.js --seed
+     salida: 
+        - Ninguna salida en terminal
+        - rates.json se crea con las tasas de cambio
+
+  2) Convertir moneda (archivo existe y tasa existe):
+     terminal: node 4002_juan-orozco_v1.js 100 USD EUR rates.json
+     salida esperada en terminal:
+        100 USD → EUR = 94.00
+
+  3) Convertir moneda (archivo no existe):
+     terminal: node 4002_juan-orozco_v1.js 100 USD EUR nonexistent.json
+     salida esperada en terminal:
+        ERROR:NO_SE_ENCONTRO_EL_ARCHIVO
+*/
